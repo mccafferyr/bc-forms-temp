@@ -226,3 +226,26 @@ td:has(> div > label.inlinelabel > div > span):has(> .inputcontainer.mandatory) 
   color: #0A1732 !important;
   margin-right: 10px !important;
 }
+
+/* Signature and date: labels start at the left edge of their lines,
+   and the required asterisk moves from above the signature to after
+   the "Student Signature" label. The date's hidden value box is kept
+   out of the layout so it can't push the Date label down. */
+.sigwidgetlabel > span.ml8,
+.sigdatelabel > span.ml8 {
+  margin-left: 0 !important;
+}
+.inputcontainer.mandatory:has(.sigwidgetlabel)::before {
+  content: none !important;
+}
+.sigwidgetlabel label.inlinelabel > div > span::after {
+  content: " *";
+  color: #B30000;
+}
+td:has(.sigdatelabel) input.signaturedateval {
+  position: absolute !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
