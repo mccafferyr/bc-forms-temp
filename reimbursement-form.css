@@ -193,3 +193,36 @@ td:has(> div > label.inlinelabel > div > span):has(> .inputcontainer.mandatory) 
 .inputcontainer div:has(> input[type="radio"]):nth-child(n+4) {
   border-left: 4px solid #005596 !important;
 }
+
+/* File uploads: each upload sits in a light grey dashed box with the
+   Attach File button and a size note. */
+.inputcontainer .filecontainer {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 520px !important;
+  max-width: 100% !important;
+  margin-top: 4px !important;
+  padding: 12px 14px !important;
+  border: 1px dashed #ADAFAF !important;
+  border-radius: 4px !important;
+  background: #F4F4F4 !important;
+}
+.inputcontainer .filecontainer .needfile {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+.inputcontainer .filecontainer .needfile > button.btn {
+  padding: 8px 16px !important;
+  font-size: 14px !important;
+}
+.inputcontainer .filecontainer .needfile::after {
+  content: "Maximum file size: 5 MB";
+  font-size: 13px;
+  color: #4E4A49;
+}
+.inputcontainer .filecontainer .filename {
+  font-weight: 600 !important;
+  color: #0A1732 !important;
+  margin-right: 10px !important;
+}
