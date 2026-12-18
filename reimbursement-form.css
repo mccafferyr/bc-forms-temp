@@ -144,7 +144,7 @@ td:has(> div > label.inlinelabel > div > span):has(> .inputcontainer.mandatory) 
 }
 
 /* Exam choice list (radio buttons): each choice is a bordered row.
-   Selected choice turns light blue. Gap before the oral & practical group. */
+   Selected choice turns light blue. */
 .inputcontainer div:has(> input[type="radio"]) {
   display: flex !important;
   align-items: center !important;
@@ -180,9 +180,16 @@ td:has(> div > label.inlinelabel > div > span):has(> .inputcontainer.mandatory) 
   color: #2A2623 !important;
   cursor: pointer !important;
 }
-.inputcontainer div:has(> input[type="radio"]):nth-child(4) {
-  margin-top: 14px !important;
-}
 .inputcontainer.mandatory:has(input[type="radio"]) {
   padding-top: 6px !important;
+}
+
+/* Exam groups: colored stripe on the left of each choice instead of a gap.
+   Written exams (first three) in cyan, oral & practical in Broward blue.
+   Kept last so hover and selected states don't repaint the stripe. */
+.inputcontainer div:has(> input[type="radio"]):nth-child(-n+3) {
+  border-left: 4px solid #00AEEF !important;
+}
+.inputcontainer div:has(> input[type="radio"]):nth-child(n+4) {
+  border-left: 4px solid #005596 !important;
 }
