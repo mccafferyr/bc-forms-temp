@@ -142,3 +142,47 @@ td:has(> .inputcontainer.mandatory) > div > label.inlinelabel > div > span::afte
 td:has(> div > label.inlinelabel > div > span):has(> .inputcontainer.mandatory) > .inputcontainer.mandatory::before {
   content: none !important;
 }
+
+/* Exam choice list (radio buttons): each choice is a bordered row.
+   Selected choice turns light blue. Gap before the oral & practical group. */
+.inputcontainer div:has(> input[type="radio"]) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  box-sizing: border-box !important;
+  max-width: 460px !important;
+  margin: 0 0 6px 0 !important;
+  padding: 8px 12px !important;
+  border: 1px solid #E2E2E2 !important;
+  border-radius: 4px !important;
+  background: #FFFFFF !important;
+  cursor: pointer !important;
+}
+.inputcontainer div:has(> input[type="radio"]):hover {
+  border-color: #ADAFAF !important;
+  background: #F4F4F4 !important;
+}
+.inputcontainer div:has(> input[type="radio"]:checked) {
+  border-color: #005596 !important;
+  background: #E8F1F8 !important;
+}
+.inputcontainer div:has(> input[type="radio"]) > input[type="radio"] {
+  width: 16px !important;
+  height: 16px !important;
+  flex: 0 0 16px !important;
+  margin: 0 !important;
+  accent-color: #005596 !important;
+  cursor: pointer !important;
+}
+.inputcontainer div:has(> input[type="radio"]) > label {
+  margin: 0 !important;
+  font-size: 14px !important;
+  color: #2A2623 !important;
+  cursor: pointer !important;
+}
+.inputcontainer div:has(> input[type="radio"]):nth-child(4) {
+  margin-top: 14px !important;
+}
+.inputcontainer.mandatory:has(input[type="radio"]) {
+  padding-top: 6px !important;
+}
